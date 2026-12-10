@@ -1,0 +1,8 @@
+# Credenciais: NUNCA enviar ao GitHub
+client_secret*.json
+.streamlit/secrets.toml
+
+# Ambiente local
+.venv/
+__pycache__/
+*.pyc
