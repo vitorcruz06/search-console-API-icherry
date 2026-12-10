@@ -111,6 +111,19 @@ st.markdown(
         box-shadow: 0 4px 12px rgba(0,0,80,0.2) !important;
     }}
 
+    /* Botão de login (link_button) */
+    div.stLinkButton > a {{
+        background-color: {NAVY} !important;
+        color: #FFFFFF !important;
+        border-radius: 8px !important;
+        font-weight: bold !important;
+        border: none !important;
+    }}
+    div.stLinkButton > a:hover {{
+        background-color: {CORNFLOWER} !important;
+        color: #FFFFFF !important;
+    }}
+
     /* Métricas do Topo */
     [data-testid="stMetricValue"] {{
         color: {NAVY} !important;
@@ -315,12 +328,13 @@ def show_login_screen():
     st.info(
         "Por favor, faça login com sua conta do Google na barra lateral para acessar seus sites do Search Console."
     )
-    st.sidebar.markdown(
-        # target="_top": no Streamlit Cloud o app roda dentro de um iframe e a
-        # página de login do Google não pode ser aberta dentro de iframe.
-        f'<a href="{build_login_url()}" target="_top" style="text-decoration: none; font-weight: bold; color: {NAVY}; font-size: 16px;">🔗 Fazer Login com o Google</a>',
-        unsafe_allow_html=True,
+    # link_button abre em nova aba. No Streamlit Cloud o app roda em um iframe
+    # que não pode navegar a página inteira, então um link comum não funciona.
+    # A nova aba volta do Google já logada (o PKCE fica guardado no servidor).
+    st.sidebar.link_button(
+        "🔗 Fazer Login com o Google", build_login_url(), width="stretch"
     )
+    st.sidebar.caption("O login abre em uma nova aba; continue por ela.")
     st.stop()
 
 
