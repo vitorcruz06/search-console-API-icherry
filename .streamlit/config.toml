@@ -1,0 +1,9 @@
+[theme]
+# Sempre claro, independente do modo escuro do sistema/navegador do usuário
+base = "light"
+
+# Paleta i-Cherry
+primaryColor = "#000050"              # NAVY: botões, checkboxes, seleção, links
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F0F2F6"  # barra lateral e caixas
+textColor = "#1A1A2E"
